@@ -20,10 +20,16 @@ The one principle under all of them: every element must carry information or ena
 ## Install
 
 ```sh
-git clone https://github.com/therajusah/unslop-ui-skill ~/.claude/skills/unslop-ui
+npx skills add therajusah/unslop-ui-skill
 ```
 
-For a single project, clone into `.claude/skills/unslop-ui` inside the repo instead.
+This uses the [skills](https://skills.sh) CLI and works with Claude Code, Cursor, Codex and other agents. It installs into the current project. Add `-g` to install for all projects, or `--agent claude-code` to target one agent.
+
+Without npx, for Claude Code only:
+
+```sh
+git clone https://github.com/therajusah/unslop-ui-skill ~/.claude/skills/unslop-ui
+```
 
 ## Use
 

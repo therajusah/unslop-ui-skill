@@ -2,7 +2,7 @@
 
 A Claude Code skill that removes "AI slop" from user interfaces.
 
-It gives the agent 50 concrete rules, each naming a pattern that makes a UI look machine-generated and the fix for it. Use it while building new UI, or point it at existing screens for a review.
+It gives the agent 50 core rules, each naming a pattern that makes a UI look machine-generated and the fix for it, plus 130 extended rules for full reviews. Use it while building new UI, or point it at existing screens for a review.
 
 ## What it catches
 
@@ -16,6 +16,10 @@ It gives the agent 50 concrete rules, each naming a pattern that makes a UI look
 | States and behavior | Empty state then spinner then content, toasts for the obvious, filters lost on reload |
 
 The one principle under all of them: every element must carry information or enable an action. If it does neither, it goes.
+
+## Extended rules
+
+[`references/extended-rules.md`](references/extended-rules.md) adds rules the core set does not cover: motion, charts and data, form and control states, accessibility basics, right-to-left and CJK text, and process rules for safe cleanup. The agent loads it only when needed, so the core skill stays short.
 
 ## Install
 
@@ -58,3 +62,16 @@ The rules are distilled from the five-part video series "How to unslop your UI" 
 [part 4](https://x.com/gkurttech/status/2137453999968153607),
 [part 5](https://x.com/gkurttech/status/2137800281685471526).
 The ideas are theirs. The grouping, wording, guardrails and review format here are an independent write-up.
+
+The extended rules draw on the skills @gkurttech recommends in [the same thread](https://x.com/gkurttech/status/2137800282390036811). Each was read in full, reduced to what the core rules lack, merged, and rewritten:
+
+- [gwevans/skills](https://github.com/gwevans/skills) by Grant Evans (MIT)
+- [impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0)
+- [heydamir/unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0)
+- [Hallmark](https://usehallmark.com) by Hassan El Mghari and contributors (MIT)
+- [unslop-anything](https://unslop-anything.dev) by Erkam Yaman (MIT)
+- [Una Kravets' gist](https://gist.github.com/una/0d38779ee4957903d0f20098c2126cd2)
+- [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) by Felipe Basurto (MIT)
+- [febbhav/signs-of-ai-design](https://github.com/febbhav/signs-of-ai-design) by Febian (CC BY-SA 4.0)
+
+Those projects ship things this one does not, such as detector scripts and design modes. Use them directly if you want that.

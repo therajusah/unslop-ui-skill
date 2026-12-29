@@ -1,6 +1,6 @@
 ---
 name: unslop-ui
-description: Remove "AI slop" from user interfaces. Use when building, reviewing, or polishing any UI (web, mobile, landing page, dashboard, form, settings screen), when the user says a design looks generic, AI-generated, templated or sloppy, or asks to "unslop", "de-slop", clean up, or make a UI feel designed. Applies 50 concrete rules covering decoration, color, type, copy, layout, components, states and honesty of content.
+description: Remove "AI slop" from user interfaces. Use when building, reviewing, or polishing any UI (web, mobile, landing page, dashboard, form, settings screen), when the user says a design looks generic, AI-generated, templated or sloppy, or asks to "unslop", "de-slop", clean up, or make a UI feel designed. Applies 50 core rules plus an extended set covering decoration, color, type, copy, layout, components, states, motion, charts, accessibility and honesty of content.
 ---
 
 # Unslop UI
@@ -14,6 +14,10 @@ Fifty rules distilled from the five-part "How to unslop your UI" video series by
 **Reviewing existing UI:** walk the checklist section by section. Report each hit as `file:line`, the rule, and the fix. Then apply the fixes unless the user asked for review only.
 
 **Order of work:** delete first (sections 1 to 3), then align (4), then fix behavior (5 and 6). Deleting changes the layout, so aligning before deleting is wasted work.
+
+**Extended rules:** `references/extended-rules.md` holds 130 further rules merged from eight other anti-slop skills, including motion, charts, forms, accessibility and right-to-left or CJK text. Read it for a full review, when the core pass is clean but the screen still feels generated, or when the work touches one of those topics.
+
+**Triage first:** heavy slop gets a full pass. Light slop gets only the hits fixed, keeping the palette, type and layout. A good screen is left alone; do not redesign it just to make it different.
 
 One principle sits under all fifty: every element must carry information or enable an action. If it does neither, remove it.
 
@@ -92,6 +96,10 @@ These rules remove noise. They do not remove function. Do not cut:
 - Text or labels needed for accessibility (keep `alt`, `aria-label`, visible focus states, sufficient contrast).
 - Error messages, confirmation of destructive or invisible actions, or validation.
 - Anything the user explicitly asked for, even if a rule would remove it. Mention the rule and let them decide.
+- Wiring. Every link, field, handler, id and test hook present before the change exists after it. Rename or restyle a control, never drop it.
+- Existing claims. A customer count, rating or testimonial already in the code may be real. Flag it for the owner instead of deleting it.
+
+After deleting an element, remove what it left behind: the empty wrapper, unused import, prop, state and query. Before finishing, check the result at desktop and phone widths, including loading and empty states; if you cannot render it, say so.
 
 Respect the project's existing design system: if the house style defines a font, palette or component, use it rather than substituting your own.
 

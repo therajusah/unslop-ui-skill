@@ -15,7 +15,7 @@ Fifty rules distilled from the five-part "How to unslop your UI" video series by
 
 **Order of work:** delete first (sections 1 to 3), then align (4), then fix behavior (5 and 6). Deleting changes the layout, so aligning before deleting is wasted work.
 
-**Extended rules:** `references/extended-rules.md` holds 130 further rules merged from eight other anti-slop skills, including motion, charts, forms, accessibility and right-to-left or CJK text. Read it for a full review, when the core pass is clean but the screen still feels generated, or when the work touches one of those topics.
+**Extended rules:** `references/extended-rules.md` holds 133 further rules merged from eight other anti-slop skills, including motion, charts, forms, accessibility and right-to-left or CJK text, plus a table of code searches that find each pattern. Read it for a full review, when the core pass is clean but the screen still feels generated, or when the work touches one of those topics.
 
 **Triage first:** heavy slop gets a full pass. Light slop gets only the hits fixed, keeping the palette, type and layout. A good screen is left alone; do not redesign it just to make it different.
 
@@ -56,7 +56,7 @@ One principle sits under all fifty: every element must carry information or enab
 - **Use words customers know.** Internal and technical vocabulary goes: "Umbilical cable: DISCONNECTED" becomes "Charger: Unplugged"; "Initiate retrieval" becomes "Send home". No all-caps status values.
 - **Say what went wrong.** Never "Oops! Something went wrong. Please try again later." State the cause and the next step: "Your card expired in November. Pay with another card." Mark the offending field, and make the button the fix ("Change card"), not "Try again".
 - **Avoid unusual characters.** No ¶, §, em dashes, ellipses or decorative quotes in UI text. Use plain words and commas.
-- **No separator characters.** Do not join facts with "|" or "•". Put them in columns or space them apart.
+- **No separator characters.** Do not join facts with "|" or "•". Put them in columns or space them apart, with the fact people compare (such as the price) at the right edge.
 - **Write dates and numbers one way.** One date format and one currency format across the whole product. Not "Jan 4, 2027", "6th of January" and "Friday" in one column, nor "$1,250.00", "980 USD", "$1.4k" and "2310$".
 - **Don't invent numbers.** No fabricated "9,949+ happy customers", "99.4% uptime", "10x faster". Show the product doing its job with realistic content instead.
 - **Number only real steps.** "01 / 02 / 03" belongs on a sequence the user performs in order. A list of features or benefits is not numbered.
@@ -70,13 +70,13 @@ One principle sits under all fifty: every element must carry information or enab
 - **Don't squeeze text.** If a label or description wraps into a narrow column because a wide control sits beside it, shrink the control (a select instead of a three-way segmented control) and give the text the width.
 - **Keep every page the same width.** Switching tabs or pages must not change the content width, padding or left edge.
 - **Make it feel like one app.** Across screens, the same title style and position, same alignment, same time format, same button size, position and label casing. Compare screens side by side.
-- **No layout shift.** Reserve space for images and late-loading content so nothing jumps when it arrives.
+- **No layout shift.** Reserve space for images and late-loading content so nothing jumps when it arrives. Content that may never arrive takes no space at all.
 - **Study real apps.** Before inventing a layout for a common flow (checkout, sign-in, settings), look at how shipped apps place things. Example: the order total sits directly above the Place order button.
 
 ## 5. Components and interaction
 
 - **Reuse components.** One control per job. If four boolean settings use a toggle, a checkbox, a Yes/No select and an On/Off segmented control, make them all toggles.
-- **Make the full row clickable.** No small "View" link at the end of a list row. The whole row is the target, with a chevron as the affordance.
+- **Make the full row clickable.** No small "View" link at the end of a list row. The whole row is the target, with a chevron as the affordance. Other controls inside the row keep working on their own.
 - **Highlight rows on hover.** Clickable rows get a hover background so the target is visible.
 - **Put controls next to what they change.** No detached "Quick actions" box. The Change button sits on the Plan row, Replace on the Payment row.
 - **Never nest modals.** A modal does not open another modal. Do the sub-task inline (a chip input for guests inside the same dialog) or navigate.
@@ -88,6 +88,31 @@ One principle sits under all fifty: every element must carry information or enab
 - **Use one skeleton.** Loading shows a single skeleton shaped like the final content. Not an empty state ("No messages yet"), then a spinner, then content.
 - **No toast for the obvious.** When the control itself shows the new state (a toggle flipped), do not also fire a "Success! Setting updated successfully." toast. Toast only for results the user cannot otherwise see.
 - **Keep filters in the URL.** Filter, sort and tab state lives in the query string (`/hikes?dogs=yes&max=10km`) so reload, back and sharing preserve it.
+
+## When a rule does not apply
+
+Each rule targets decoration and filler. The same element is fine when it does a real job:
+
+- **Color, stripes and gradients:** keep color that is the data itself, such as a calendar's own category colors. Keep a fade mask that hints at more content to scroll.
+- **Grids and numbers:** a grid stays on a drawing canvas or chart. Numbering stays on steps done in order.
+- **Emoji:** keep emoji the user typed.
+- **Live dots and badges:** keep a dot tied to real, updating state. Keep per-row status when people scan for that status all day.
+- **Borders:** a dense table keeps its rules.
+- **Beige, serif, default font:** keep them when they are the brand's own look, or when the app should feel native and uses the system font.
+- **Helper text:** keep a line that answers something people really get wrong.
+- **Button labels:** Cancel and Close already name their action.
+- **Unusual characters and separators:** ranges (34–36), minus signs, breadcrumbs, dates and fractions are normal punctuation.
+- **Technical words:** keep the term when the readers are experts and it is their word.
+- **Unknown errors:** when the cause is unknown, say what is safe: "Not saved. Your text is still here."
+- **Numbers:** a stat backed by data you can point to stays. A number that is a name (phone, order number) is not right-aligned.
+- **Font sizes:** phone inputs stay at 16px or more whatever the scale says.
+- **Visual anchor:** lists, settings and forms need none; people scan them for one row.
+- **Quick actions:** a control that acts on the whole page, or on several selected items, may sit apart.
+- **Logos:** a logo that is not widely known shows its name too.
+- **Nested corners:** when the gap is wider than the outer radius, use one small radius inside.
+- **Toasts:** keep one when the result is out of sight, can be undone, or failed.
+- **Motion:** keep motion that answers something the person just did.
+- **Filters in the URL:** a native app has no address; remember the last view instead. Never put private text in a URL.
 
 ## Guardrails
 
@@ -110,4 +135,4 @@ src/components/OrderRow.tsx:14  No colored left borders  remove border-l-4 and p
 src/pages/Billing.tsx:52        Buttons name the action  "Submit" -> "Save card"
 ```
 
-Finish with the count of hits per section and anything left unfixed, with the reason.
+Finish with the count of hits per section, anything left unfixed with the reason, and what you could not check (real devices, states you could not reach).

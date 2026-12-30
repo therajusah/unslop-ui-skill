@@ -165,10 +165,40 @@ Read this file when doing a full review, when the core pass is clean but the scr
 - **Edit copy at its source.** Change the string in the data or i18n file, not by hard-coding in the component.
 - **Clean up after every deletion.** Remove the empty wrapper, orphan margin, unused import, prop, state, query and translation key the element left behind.
 - **Apply each fix to sibling pages** in the same pass.
-- **Measure, do not eyeball.** Read edges with `getBoundingClientRect`; values that should match differ by zero.
+- **Measure, do not eyeball.** Read edges with `getBoundingClientRect`; values that should match differ by zero. List corner radii the same way.
+- **Know the usual causes of a stray gap.** An empty wrapper still counted by a flex or grid `gap`, a `min-height` kept for something now hidden, padding from two parents adding up, and an optical inset on one element.
+- **Do a delete-only second pass.** After the first fixes, ask of each remaining element whether anyone would miss it. Remove what no one would.
+- **Compare screens side by side.** Some faults only show between screens: a title that moves, a different row height, another button shape.
 - **Check the states nobody screenshots.** Empty, loading, filtered to nothing, one item, very long name, failed save, form error; at desktop and phone widths, in light and dark. If you cannot render it, say so.
 - **Offer options for a big redesign.** Sketch about three structurally different layouts and let the user choose before writing code.
 - **Promotional UI is an exception.** Upsell surfaces may use color and repeat an action. Do not hide locked features when cleaning up.
+
+## Code searches
+
+Starting points for a review, not proof. Check every hit on the rendered screen.
+
+| Pattern | Search the code for |
+| --- | --- |
+| Colored left stripes | `border-left`, `border-inline-start`, `border-l-` |
+| Gradients and glows | `linear-gradient`, `radial-gradient`, `bg-gradient`, `background-clip: text`, large `blur-` utilities |
+| Grid backgrounds | a gradient with `1px, transparent 1px` beside `background-size` |
+| Default look | cream hex values, a serif used on headings only, `Inter`, `lucide` |
+| Too many font sizes | every distinct `font-size` or `text-` size; count them |
+| Unrelated corners | every distinct `border-radius` or `rounded-`; compare parent with child |
+| Eyebrow capitals | `text-transform: uppercase`, wide `letter-spacing`, `tracking-wide` |
+| Characters as icons | check marks, crosses, stars, arrows, sparkles or bullets typed into markup or strings |
+| Separator characters | middle dots, bullets, spaced pipes or slashes in strings; `.join(' · ')` |
+| False step numbers | `01`, `02`, or `padStart(2` near a list index |
+| Vague buttons | `Submit`, `OK`, `Confirm` as a whole label |
+| Vague errors | `Something went wrong`, `Oops`, `try again later` |
+| Greetings | `Good morning`, `Welcome back` |
+| Needless toasts | `toast.success(`, `Success!`, `successfully` |
+| Scroll fade-ins | `whileInView`, `IntersectionObserver`, `data-aos`, `fade-in` |
+| Loose number columns | amounts in tables without `tabular-nums` and right alignment |
+| Nested dialogs | each place that opens a dialog, and what may already be open there |
+| Missing hover | clickable elements with no `:hover` rule inside `@media (hover: hover)` |
+| Lost filters | filter state that never reaches `URLSearchParams`, `history.replaceState` or the router |
+| Mixed formats | `yd` beside `yards`, `min` beside `minutes`, differing `toLocaleDateString` options |
 
 ## Sources
 
@@ -179,6 +209,6 @@ Ideas in this file come from these projects. The wording here is independent; go
 - [heydamir/unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0)
 - [Hallmark](https://usehallmark.com) by Hassan El Mghari and contributors (MIT)
 - [unslop-anything](https://unslop-anything.dev) by Erkam Yaman (MIT)
-- [Una Kravets' gist](https://gist.github.com/una/0d38779ee4957903d0f20098c2126cd2)
+- [una/unslop-ui](https://github.com/una/unslop-ui) by Una Kravets (MIT)
 - [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) by Felipe Basurto (MIT)
 - [febbhav/signs-of-ai-design](https://github.com/febbhav/signs-of-ai-design) by Febian (CC BY-SA 4.0)

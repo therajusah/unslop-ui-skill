@@ -2,7 +2,7 @@
 
 A Claude Code skill that removes "AI slop" from user interfaces.
 
-It gives the agent 50 core rules, each naming a pattern that makes a UI look machine-generated and the fix for it, plus 130 extended rules for full reviews. Use it while building new UI, or point it at existing screens for a review.
+It gives the agent 50 core rules, each naming a pattern that makes a UI look machine-generated and the fix for it, plus 133 extended rules for full reviews. Use it while building new UI, or point it at existing screens for a review.
 
 ## What it catches
 
@@ -70,7 +70,7 @@ The extended rules draw on the skills @gkurttech recommends in [the same thread]
 - [heydamir/unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0)
 - [Hallmark](https://usehallmark.com) by Hassan El Mghari and contributors (MIT)
 - [unslop-anything](https://unslop-anything.dev) by Erkam Yaman (MIT)
-- [Una Kravets' gist](https://gist.github.com/una/0d38779ee4957903d0f20098c2126cd2)
+- [una/unslop-ui](https://github.com/una/unslop-ui) by Una Kravets (MIT)
 - [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) by Felipe Basurto (MIT)
 - [febbhav/signs-of-ai-design](https://github.com/febbhav/signs-of-ai-design) by Febian (CC BY-SA 4.0)
 
